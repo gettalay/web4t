@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111310" />
+    <meta name="description" content="Выберите сеанс, места в зале и сохраните учебный билет в кинотеатре Lumière." />
+    <title>Lumière — кино начинается с вас</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Lumière — на главную">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">LUMIÈRE<span>КИНОТЕАТР</span></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span> ВЕЧЕРНИЕ ПОКАЗЫ <span class="topbar-divider">/</span> МОСКВА</div>
+        <button class="my-tickets-link" id="my-tickets-link" type="button">
+          <span>Мои билеты</span><span class="ticket-count" id="ticket-count">0</span>
+        </button>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> СРЕДА, 9 ДЕКАБРЯ <span class="eyebrow-dot">·</span> ВЕЧЕР, КОТОРЫЙ ВАШ</div>
+            <h1 id="hero-title">Выберите место.<br /><em>Почувствуйте кино.</em></h1>
+            <p>Большой экран, тёплый свет и история, в которую хочется попасть. Ваш идеальный вечер — в паре кликов.</p>
+            <div class="hero-meta"><span class="meta-icon">✳</span><span>Зал «Атриум»</span><span class="meta-sep"></span><span>4 ряда · 24 места</span></div>
+          </div>
+          <div class="hero-art" aria-label="Иллюстрация кинопроектора, светящего в ночное небо">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-moon"></div><div class="art-beam"></div>
+            <div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+            <div class="art-projector"><span class="projector-reel"></span><span class="projector-body"></span><span class="projector-lens"></span><span class="projector-leg"></span></div>
+            <span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span><span class="art-caption">СВЕТ. ТИШИНА.<br />ПЕРВЫЙ КАДР.</span>
+            <span class="art-number">№ 04 — 2026</span>
+          </div>
+        </section>
+
+        <section class="booking-layout" aria-label="Выбор сеанса и мест">
+          <div class="booking-main">
+            <div class="section-heading">
+              <div><div class="section-kicker">01 <span>—</span> ВАШ СЕАНС</div><h2>Что смотрим сегодня?</h2></div>
+              <span class="today-chip"><span></span> 2 СЕАНСА</span>
+            </div>
+            <div class="session-list" id="session-list" role="group" aria-label="Выберите киносеанс"></div>
+
+            <div class="seat-section">
+              <div class="section-heading seat-heading">
+                <div><div class="section-kicker">02 <span>—</span> ВАШИ МЕСТА</div><h2>Где будем смотреть?</h2></div>
+                <span class="hall-label"><span class="hall-icon">▱</span> ЗАЛ «АТРИУМ»</span>
+              </div>
+              <div class="screen-wrap"><div class="screen-glow"></div><div class="screen"><span>ЭКРАН</span></div></div>
+              <div class="seat-map-wrap">
+                <div class="seat-map" id="seat-map" aria-label="План зала"></div>
+              </div>
+              <div class="legend" aria-label="Обозначения мест">
+                <span><i class="legend-seat available"></i> Свободно</span><span><i class="legend-seat selected"></i> Выбрано</span><span><i class="legend-seat occupied"></i> Занято</span>
+              </div>
+              <div class="seat-filters">
+                <div class="filter-label"><span class="filter-spark">✳</span> Подобрать места</div>
+                <label class="filter-check"><input type="checkbox" id="aisle-filter" /><span class="check-visual"></span> У прохода</label>
+                <label class="price-filter-label" for="price-filter">Цена до</label>
+                <select id="price-filter" aria-label="Максимальная цена за место">
+                  <option value="all">Любая</option><option value="550">550 ₽</option><option value="500">500 ₽</option>
+                </select>
+                <button class="reset-filters" id="reset-filters" type="button">Сбросить</button>
+              </div>
+              <div class="seat-directory" id="seat-directory" aria-label="Список мест в зале"></div>
+            </div>
+          </div>
+
+          <aside class="booking-aside" aria-label="Информация о бронировании">
+            <div class="aside-sticky">
+              <div class="aside-card booking-card">
+                <div class="aside-card-top"><span class="section-kicker">ВАША БРОНЬ</span><span class="secure-mark" title="Учебный режим">✳</span></div>
+                <div class="movie-mini" id="movie-mini"></div>
+                <div class="selected-summary">
+                  <div class="summary-title"><span>МЕСТА</span><span id="seat-summary-count">0 выбрано</span></div>
+                  <div class="selected-chips" id="selected-chips"><span class="empty-selection">Нажмите на свободное место</span></div>
+                </div>
+                <form id="booking-form" novalidate>
+                  <label class="field-label" for="guest-name">ИМЯ НА БИЛЕТЕ</label>
+                  <input class="name-input" id="guest-name" name="guest" type="text" maxlength="32" autocomplete="name" placeholder="Например, Анна" />
+                  <p class="field-error" id="name-error" aria-live="polite"></p>
+                  <div class="price-row"><span>Итого</span><strong id="total-price">0 ₽</strong></div>
+                  <button class="book-button" id="book-button" type="submit"><span>Забронировать</span><span class="button-arrow">↗</span></button>
+                  <p class="booking-note">Бесплатная учебная бронь<br />Билет появится в разделе «Мои билеты»</p>
+                </form>
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+              </div>
+              <section class="aside-card tickets-card" id="my-tickets" aria-labelledby="tickets-title">
+                <div class="tickets-header"><div><div class="section-kicker">ВАШИ ВЕЧЕРА</div><h3 id="tickets-title">Мои билеты <span id="tickets-heading-count">0</span></h3></div><span class="ticket-stack" aria-hidden="true">▤</span></div>
+                <div id="bookings-list" class="bookings-list"></div>
+                <button class="reset-demo" id="reset-demo" type="button">Сбросить демо-данные</button>
+              </section>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer"><span class="footer-brand">LUMIÈRE <i>✳</i></span><span class="demo-disclaimer">Учебное демо: бронирования сохраняются только в этом браузере.</span><span class="footer-right">КИНО НАЧИНАЕТСЯ С ВАС</span></footer>
+      <div class="sr-only" id="live-message" aria-live="polite"></div>
+      <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-mark">✳</div><h2 id="dialog-title">Очистить демо?</h2><p>Все ваши учебные билеты будут удалены. Это действие нельзя отменить.</p><div class="dialog-actions"><button class="dialog-cancel" id="dialog-cancel" type="button">Оставить</button><button class="dialog-confirm" id="dialog-confirm" type="button">Очистить</button></div>
+      </dialog>
+    </div>
+  </body>
+</html>
